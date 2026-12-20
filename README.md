@@ -1,5 +1,7 @@
 # SECRET 9 : 아무도 믿지 마라
 
+**▶ 바로 플레이: https://kimsuckhyun.github.io/secret9/** · 오프라인(한 기기) 판: https://kimsuckhyun.github.io/secret9/SECRET9_OFFLINE.html
+
 MT·펜션 여행에서 3시간부터 1박 2일까지 즐기는 **비밀 미션 & 저격 심리전 모바일 웹게임**입니다.
 참가자는 비밀 요원이 되어 남몰래 미션을 수행하고, 다른 사람의 미션을 추리해 저격합니다.
 사회자가 계속 진행할 필요 없이 앱이 단계를 처리하며, 탈락 없이 누적 점수로 우승자를 정합니다.
@@ -229,7 +231,9 @@ PW_DIR=<playwright 설치 폴더> node tools/e2e-offline.mjs   # 오프라인 �
 | 돌발 미션 경보가 다른 기기에 전파 | PASS |
 | 종료 후 저격 서버 차단 · 저격 판정 반영 · 전원 결과 화면 전환 · 결과 동일 | PASS |
 
-> 실제 Supabase 클라우드(Realtime 웹소켓)에서는 시험하지 않았습니다. 로컬 스택에는 Realtime 이 없어 폴링으로 동작을 확인했으며, Realtime 구독 코드는 실패해도 폴링으로 자동 전환됩니다.
+**⑤ 실제 배포본 E2E — `S9_BASE=https://kimsuckhyun.github.io/secret9/ node tools/e2e-live.mjs`** (GitHub Pages + Supabase 서울 리전): **21/21 PASS** — 위 ④ 항목 전부 + Supabase Realtime 웹소켓 구독(`joined`) 확인. 시험 후 테스트 방은 삭제.
+
+Supabase 보안 점검(Advisors): 남은 항목은 의도된 설계뿐 — 모든 테이블 RLS 켜짐·정책 없음(직접 접근 전면 차단), `s9_call` 만 anon 실행 허용(함수 안에서 토큰 검사).
 
 ---
 

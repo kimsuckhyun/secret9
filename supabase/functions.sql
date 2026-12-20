@@ -2390,3 +2390,18 @@ begin
   end loop;
   execute 'grant execute on function public.s9_call(jsonb) to anon, authenticated';
 end $$;
+
+-- 헬퍼 함수에도 search_path 고정 (Supabase 보안 점검 function_search_path_mutable 대응)
+do $$
+declare
+  f record;
+begin
+  for f in
+    select p.oid::regprocedure as sig
+      from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+     where n.nspname = 'public' and p.proname like 's9\_%'
+       and not exists (select 1 from unnest(coalesce(p.proconfig, '{}'::text[])) c where c like 'search_path=%')
+  loop
+    execute format('alter function %s set search_path = public, extensions', f.sig);
+  end loop;
+end $$;

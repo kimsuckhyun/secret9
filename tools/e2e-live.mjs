@@ -65,6 +65,10 @@ try {
   for (const p of P) { await act(p, 'ready').click(); await p.waitForTimeout(200); }
   await A.waitForFunction(() => document.querySelectorAll('#main .li .chip.acc').length >= 4, null, { timeout: 15000 });
   ok('대기실 동기화 (관리자 화면에 4명 READY)', true);
+  if (process.env.S9_BASE) {
+    const rt = await P[0].evaluate(() => S9.backend.channel && S9.backend.channel.state);
+    ok('Supabase Realtime 구독 (웹소켓)', rt === 'joined', String(rt));
+  }
   await shot(P[0], 'L02-player-lobby');
 
   // 시작
