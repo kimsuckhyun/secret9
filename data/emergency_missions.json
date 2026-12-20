@@ -1,0 +1,138 @@
+[
+ {
+  "code": "U01",
+  "content": "다른 참가자 2명에게 칭찬받기",
+  "limit_min": 10,
+  "reward": 50,
+  "needs_target": false,
+  "min_people": 2,
+  "tags": [],
+  "consent": false,
+  "active": true
+ },
+ {
+  "code": "U02",
+  "content": "다른 참가자에게 노래 추천받기",
+  "limit_min": 5,
+  "reward": 50,
+  "needs_target": false,
+  "min_people": 1,
+  "tags": [],
+  "consent": false,
+  "active": true
+ },
+ {
+  "code": "U03",
+  "content": "타깃에게 ‘진짜?’라는 말 듣기",
+  "limit_min": 10,
+  "reward": 50,
+  "needs_target": true,
+  "min_people": 1,
+  "tags": [],
+  "consent": false,
+  "active": true
+ },
+ {
+  "code": "U04",
+  "content": "다른 참가자 2명에게 같은 단어 듣기",
+  "limit_min": 10,
+  "reward": 50,
+  "needs_target": false,
+  "min_people": 2,
+  "tags": [],
+  "consent": false,
+  "active": true
+ },
+ {
+  "code": "U05",
+  "content": "3명 이상을 동시에 웃게 만들기",
+  "limit_min": 10,
+  "reward": 50,
+  "needs_target": false,
+  "min_people": 3,
+  "tags": [],
+  "consent": false,
+  "active": true
+ },
+ {
+  "code": "U06",
+  "content": "3명 이상과 같은 포즈로 사진 찍기",
+  "limit_min": 10,
+  "reward": 50,
+  "needs_target": false,
+  "min_people": 3,
+  "tags": [
+   "photo"
+  ],
+  "consent": false,
+  "active": true
+ },
+ {
+  "code": "U07",
+  "content": "다른 참가자 2명과 하이파이브 하기",
+  "limit_min": 5,
+  "reward": 50,
+  "needs_target": false,
+  "min_people": 2,
+  "tags": [
+   "touch"
+  ],
+  "consent": true,
+  "active": true
+ },
+ {
+  "code": "U08",
+  "content": "타깃에게 가위바위보를 제안받기",
+  "limit_min": 5,
+  "reward": 50,
+  "needs_target": true,
+  "min_people": 1,
+  "tags": [],
+  "consent": false,
+  "active": true
+ },
+ {
+  "code": "U09",
+  "content": "다른 참가자에게 물 한 잔 받기",
+  "limit_min": 5,
+  "reward": 50,
+  "needs_target": false,
+  "min_people": 1,
+  "tags": [],
+  "consent": false,
+  "active": true
+ },
+ {
+  "code": "U10",
+  "content": "다른 참가자 2명에게 별명으로 불리기",
+  "limit_min": 10,
+  "reward": 50,
+  "needs_target": false,
+  "min_people": 2,
+  "tags": [],
+  "consent": false,
+  "active": true
+ },
+ {
+  "code": "U11",
+  "content": "타깃에게 오늘 기분이 어떤지 질문받기",
+  "limit_min": 5,
+  "reward": 50,
+  "needs_target": true,
+  "min_people": 1,
+  "tags": [],
+  "consent": false,
+  "active": true
+ },
+ {
+  "code": "U12",
+  "content": "다른 참가자와 건배하기 (음료 종류 무관)",
+  "limit_min": 5,
+  "reward": 50,
+  "needs_target": false,
+  "min_people": 1,
+  "tags": [],
+  "consent": false,
+  "active": true
+ }
+]

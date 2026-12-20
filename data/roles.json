@@ -1,0 +1,74 @@
+[
+ {
+  "key": "ASSASSIN",
+  "name": "암살자",
+  "en": "ASSASSIN",
+  "uses": 1,
+  "kind": "player",
+  "desc": "지정한 참가자의 미션 1개를 무효화한다. 어떤 미션이 무효화될지는 서버가 무작위로 고른다."
+ },
+ {
+  "key": "DETECTIVE",
+  "name": "탐정",
+  "en": "DETECTIVE",
+  "uses": 1,
+  "kind": "player",
+  "desc": "지정한 참가자가 수행 중인 미션 1개의 키워드를 확인한다."
+ },
+ {
+  "key": "THIEF",
+  "name": "도둑",
+  "en": "THIEF",
+  "uses": 1,
+  "kind": "player",
+  "desc": "지정한 참가자의 점수를 최대 100점 가져온다. 대상의 미션 점수보다 많이 가져갈 수는 없다."
+ },
+ {
+  "key": "SHIELD",
+  "name": "방패",
+  "en": "SHIELD",
+  "uses": 1,
+  "kind": "auto",
+  "desc": "나에게 들어온 첫 번째 유효 저격 1회를 자동으로 막는다."
+ },
+ {
+  "key": "PROPHET",
+  "name": "예언자",
+  "en": "PROPHET",
+  "uses": 1,
+  "kind": "none",
+  "desc": "다음 돌발 미션에서 내가 받을 지령을 미리 확인한다."
+ },
+ {
+  "key": "DOUBLE",
+  "name": "더블 요원",
+  "en": "DOUBLE AGENT",
+  "uses": 1,
+  "kind": "mission",
+  "desc": "지정한 기본 미션의 성공 점수를 2배로 만든다. 성공 보고 전에만 쓸 수 있다."
+ },
+ {
+  "key": "HACKER",
+  "name": "해커",
+  "en": "HACKER",
+  "uses": 1,
+  "kind": "none",
+  "desc": "미션 교체권 1개를 추가로 얻는다."
+ },
+ {
+  "key": "SNIPER",
+  "name": "저격수",
+  "en": "SNIPER",
+  "uses": 1,
+  "kind": "none",
+  "desc": "저격권 1개를 추가로 얻는다."
+ },
+ {
+  "key": "GHOST",
+  "name": "유령",
+  "en": "GHOST",
+  "uses": 1,
+  "kind": "mission",
+  "desc": "지정한 내 미션 1개에 들어온 첫 유효 저격을 무효로 만든다."
+ }
+]

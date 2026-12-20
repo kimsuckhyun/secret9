@@ -1,0 +1,94 @@
+/* =====================================================================
+ * SECRET 9 — 애니메이션 (css/animations.css)
+ * 설정에서 애니메이션을 끄면 body.no-anim 이 붙어 전부 멈춘다.
+ * prefers-reduced-motion 인 기기는 기본값이 꺼짐.
+ * ===================================================================== */
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes noiseShift { 0% { transform: translate(0, 0); } 20% { transform: translate(-30px, 18px); } 40% { transform: translate(22px, -26px); } 60% { transform: translate(-14px, -12px); } 80% { transform: translate(28px, 20px); } 100% { transform: translate(0, 0); } }
+@keyframes crtFlicker { 0%, 100% { opacity: 1; } 47% { opacity: .96; } 50% { opacity: .9; } 53% { opacity: .97; } }
+@keyframes glitch {
+  0%, 92%, 100% { transform: none; text-shadow: none; }
+  93% { transform: translate(-2px, 1px) skewX(-6deg); text-shadow: 2px 0 var(--red), -2px 0 var(--acc); }
+  95% { transform: translate(2px, -1px); text-shadow: -2px 0 var(--red), 2px 0 var(--acc); }
+  97% { transform: translate(-1px, 0) skewX(4deg); }
+}
+@keyframes stampIn { 0% { opacity: 0; transform: rotate(-4deg) scale(2.6); } 60% { opacity: 1; transform: rotate(-4deg) scale(.92); } 100% { transform: rotate(-4deg) scale(1); } }
+@keyframes sheetUp { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes popIn { from { opacity: 0; transform: translate(-50%, -46%) scale(.96); } to { opacity: 1; transform: translate(-50%, -50%); } }
+@keyframes toastIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+@keyframes flapOpen { 0% { transform: rotateX(0); } 100% { transform: rotateX(-178deg); } }
+@keyframes sealBreak { 0% { transform: scale(1); opacity: 1; } 40% { transform: scale(1.15) rotate(8deg); } 100% { transform: scale(.2) rotate(40deg); opacity: 0; } }
+@keyframes docRise { from { transform: translateY(40px); opacity: .2; } to { transform: none; opacity: 1; } }
+@keyframes unlockShackle { 0% { transform: translateY(0); } 50% { transform: translateY(-7px); } 100% { transform: translateY(-7px) rotate(-25deg); } }
+@keyframes redactOut { to { transform: scaleX(0); opacity: 0; } }
+@keyframes lockFade { 0% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+@keyframes cardIn { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes scopeIn { 0% { transform: scale(2.4); opacity: 0; } 60% { transform: scale(1); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes scopeShake { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-6px, 4px); } 50% { transform: translate(5px, -3px); } 75% { transform: translate(-3px, -5px); } }
+@keyframes flashRed { 0% { opacity: 0; } 10% { opacity: .85; } 100% { opacity: 0; } }
+@keyframes beacon { to { transform: rotate(360deg); } }
+@keyframes alarmEdge { 0%, 100% { box-shadow: inset 0 0 0 0 rgba(255, 51, 79, 0), inset 0 0 80px rgba(255, 51, 79, .15); } 50% { box-shadow: inset 0 0 0 6px rgba(255, 51, 79, .9), inset 0 0 160px rgba(255, 51, 79, .45); } }
+@keyframes countUp { from { opacity: .2; filter: blur(4px); } to { opacity: 1; filter: none; } }
+@keyframes riseIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+@keyframes shine { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes ping { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2.4); opacity: 0; } }
+
+#fx-noise { animation: noiseShift .9s steps(6) infinite; }
+#fx-crt { animation: crtFlicker 5s infinite; }
+.radar .sweep { animation: spin 3.2s linear infinite; }
+.radar .blip { animation: pulse 2.4s ease-in-out infinite; }
+.glitch { animation: glitch 4.5s infinite; }
+.stamp.in { animation: stampIn .55s cubic-bezier(.2, 1.4, .4, 1) both; }
+.sheet { animation: sheetUp .28s cubic-bezier(.2, .9, .3, 1); }
+.dialog { animation: popIn .22s ease-out; }
+.backdrop { animation: fadeIn .2s; }
+.toast { animation: toastIn .25s ease-out; }
+/* 화면이 처음 열릴 때만(.enter) 등장 애니메이션 — 상태 갱신 리렌더에서는 재생하지 않음 */
+.enter .fade-up { animation: fadeUp .45s ease-out both; }
+.enter .d1 { animation-delay: .08s; } .enter .d2 { animation-delay: .16s; } .enter .d3 { animation-delay: .24s; } .enter .d4 { animation-delay: .32s; } .enter .d5 { animation-delay: .4s; }
+.enter .mcard { animation: cardIn .4s ease-out both; }
+.dot.on { animation: pulse 2s infinite; }
+
+/* 기밀문서 개봉 */
+.folder.unseal .flap { animation: flapOpen 1s .55s cubic-bezier(.5, 0, .2, 1) forwards; }
+.folder.unseal .seal { animation: sealBreak .55s ease-in forwards; }
+.folder.unseal .doc { animation: docRise .9s 1.1s ease-out both; }
+.folder.opened .flap, .folder.opened .seal { display: none; }
+
+/* 미션 카드 잠금 해제 */
+.mcard.unlocking .lock-layer { animation: lockFade 1.1s ease forwards; }
+.mcard.unlocking .lock-layer .shackle { animation: unlockShackle .5s ease forwards; transform-box: fill-box; transform-origin: 80% 100%; }
+.mcard.unlocking .order, .mcard.unlocking .meta { animation: fadeIn .5s .7s both; }
+
+/* 조준경 (저격) */
+.scope { position: fixed; inset: 0; display: grid; place-items: center; background: radial-gradient(circle at center, transparent 0 34vmin, rgba(0, 0, 0, .92) 34.4vmin); }
+.scope svg { width: 72vmin; height: 72vmin; animation: scopeIn .7s cubic-bezier(.2, .9, .3, 1) both, scopeShake .35s 1.2s 2; }
+.scope .flash { position: fixed; inset: 0; background: var(--red); opacity: 0; animation: flashRed .7s 1.25s ease-out; }
+.scope .lbl { position: fixed; left: 0; right: 0; bottom: calc(16vh + var(--sab)); text-align: center; font: 700 20px/1.4 var(--f-mono); letter-spacing: .3em; color: var(--red); text-shadow: 0 0 14px rgba(255, 51, 79, .7); }
+
+/* 긴급 경고등 */
+.alarm { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(30, 2, 6, .86); animation: alarmEdge .9s ease-in-out infinite; padding: 20px; }
+.alarm .beacon { position: fixed; width: 160vmax; height: 160vmax; left: 50%; top: 50%; margin: -80vmax; border-radius: 50%; background: conic-gradient(from 0deg, rgba(255, 51, 79, .45), transparent 40deg, transparent 180deg, rgba(255, 51, 79, .45) 180deg, transparent 220deg); animation: beacon 1.6s linear infinite; pointer-events: none; }
+.alarm .box { position: relative; width: min(92vw, 440px); text-align: center; padding: 24px 18px; border-radius: 18px; border: 2px solid var(--red); background: rgba(10, 4, 6, .92); box-shadow: 0 0 60px rgba(255, 51, 79, .5); }
+.alarm .em-title { font: 700 clamp(26px, 8vw, 36px)/1.05 var(--f-disp); letter-spacing: .12em; color: var(--red); animation: blink .9s steps(1) infinite; }
+.alarm .clock { color: var(--amber); margin: 14px 0; font-size: 44px; }
+
+/* 결과 시네마틱 */
+.reveal-in { animation: riseIn .6s cubic-bezier(.2, .9, .3, 1) both; }
+.count { animation: countUp .5s ease-out; }
+.winner::before { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255, 240, 190, .22) 50%, transparent 60%) 0 0 / 200% 100%; animation: shine 2.8s linear infinite; pointer-events: none; }
+.ping { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--acc); animation: ping 1.8s ease-out infinite; }
+
+/* 애니메이션 끄기 */
+body.no-anim *, body.no-anim *::before, body.no-anim *::after { animation: none !important; transition: none !important; }
+body.no-anim .folder .flap, body.no-anim .folder .seal { display: none; }
+body.no-anim .mcard.unlocking .lock-layer { display: none; }
+
+/* 타깃 관계도 화살표: 사슬 순서대로 그려짐 */
+@keyframes draw { 0% { stroke-dashoffset: 700; opacity: 0; } 2% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
+.chain-svg .arr { stroke-dasharray: 700; stroke-dashoffset: 700; opacity: 0; animation: draw 1s ease-out forwards; }
+body.no-anim .chain-svg .arr { stroke-dashoffset: 0; opacity: 1; }
